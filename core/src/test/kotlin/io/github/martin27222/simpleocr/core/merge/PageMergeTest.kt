@@ -141,7 +141,7 @@ class PageMergeTest {
     }
 
     private fun text(lines: List<List<PlacedWord>>?): List<String> =
-        lines!!.sortedBy { line -> line.map { it.centerY }.average() }
+        checkNotNull(lines).sortedBy { line -> line.map { it.centerY }.average() }
             .map { line -> line.sortedBy { it.left }.joinToString(" ") { it.text } }
 
     private companion object {
