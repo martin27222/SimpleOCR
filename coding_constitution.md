@@ -23,6 +23,14 @@ Think thoroughly, decide once, write minimal correct code.
 
 ---
 
+## Privacy & Security first
+Vorrang vor Komfort und Aufwand.  **Jedes Repo so bauen, als wäre es öffentlich**, auch solange es privat ist.  WHY: Die Git-Historie lässt sich nach einer Veröffentlichung nicht mehr säubern.
+- Nie ins Repo: Geheimnisse, personenbezogene Daten.
+- Datensparsam: nur, was die Funktion braucht | lokal vor Cloud | minimale Berechtigungen.
+- Geheimnis im Repo gilt als verbrannt: ersetzen, nicht nur löschen.
+
+---
+
 ## Before Implementation: Analyze
 
 1. **Dependencies**: Aufrufer suchen BEFORE rename/remove (semantische Suche falls vorhanden, bei eindeutigem Namen `Grep`)
@@ -119,5 +127,6 @@ Jeder Tool-Call schickt gesamten Kontext erneut + Output-Tokens 5× teurer.  Gel
 
 **Format**: `Category: SubCategory: What was done`
 **Process**: README*.md aktualisieren, falls nötig (s. Dokumentation) → `git add <geänderte Dateien>` + `git commit -m "..."`.  WHY: `git add .` nimmt unbeabsichtigte Dateien mit.
+**PR**: sofort mergen, ohne auf CI/Bau zu warten.  WHY: der Hauptzweig baut nach dem Merge ohnehin; Warten verdoppelt die Bauzeit.  Bau danach rot → sofort beheben (Folge-PR).
 
-**Version**: 4.5 | **Last Amended**: 2026-12-01
+**Version**: 4.6 | **Last Amended**: 2026-12-01
