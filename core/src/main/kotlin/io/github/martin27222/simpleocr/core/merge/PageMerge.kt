@@ -131,7 +131,7 @@ object PageMerge {
                 val partner = sameWord[word]
                 val partnerLine = partner?.let { p -> merged.indexOfFirst { p in it } } ?: -1
                 if (partnerLine >= 0) {
-                    confirmed += keepBetter(merged[partnerLine], partner!!, placed)
+                    confirmed += keepBetter(merged[partnerLine], checkNotNull(partner) { "partnerLine >= 0 only with a partner" }, placed)
                     continue
                 }
                 val target = home ?: nearestLine(merged, placed, lineHeight)

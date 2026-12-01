@@ -62,7 +62,7 @@ class TextRectifierTest {
 
     @Test
     fun textLinesBecomeStraightRows() {
-        val map = TextRectifier.rectify(page(), width, height)!!
+        val map = checkNotNull(TextRectifier.rectify(page(), width, height))
         for (row in truePositions(map)) {
             val v = row.filterNotNull().map { it.second }
             if (v.size < 20) continue
@@ -72,19 +72,19 @@ class TextRectifierTest {
 
     @Test
     fun charactersGetTheSameWidthEverywhere() {
-        val map = TextRectifier.rectify(page(), width, height)!!
+        val map = checkNotNull(TextRectifier.rectify(page(), width, height))
         for (row in truePositions(map)) {
             val inside = row.withIndex().filter { it.value != null }
             if (inside.size < 20) continue
             // On the flat page, u must grow evenly from column to column.
             val first = inside.first()
             val last = inside.last()
-            val perColumn = (last.value!!.first - first.value!!.first) / (last.index - first.index)
+            val perColumn = (checkNotNull(last.value).first - checkNotNull(first.value).first) / (last.index - first.index)
             for (node in inside) {
-                val expected = first.value!!.first + perColumn * (node.index - first.index)
+                val expected = checkNotNull(first.value).first + perColumn * (node.index - first.index)
                 assertTrue(
-                    "uneven stretch: ${node.value!!.first - expected} px",
-                    abs(node.value!!.first - expected) < 20.0,
+                    "uneven stretch: ${checkNotNull(node.value).first - expected} px",
+                    abs(checkNotNull(node.value).first - expected) < 20.0,
                 )
             }
         }
@@ -92,7 +92,7 @@ class TextRectifierTest {
 
     @Test
     fun uprightEdgesStayUpright() {
-        val map = TextRectifier.rectify(page(), width, height)!!
+        val map = checkNotNull(TextRectifier.rectify(page(), width, height))
         val positions = truePositions(map)
         for (column in 0 until map.grid.cols step 10) {
             val u = positions.mapNotNull { it[column]?.first }
@@ -103,7 +103,7 @@ class TextRectifierTest {
 
     @Test
     fun squeezedSideIsStretched() {
-        val map = TextRectifier.rectify(page(), width, height)!!
+        val map = checkNotNull(TextRectifier.rectify(page(), width, height))
         // The text is 1700 px wide in the photo where it is squeezed least, so the flat image
         // must be clearly wider than the photo's text area.
         assertTrue("output is only ${map.outputWidth} px wide", map.outputWidth > width)
