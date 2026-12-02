@@ -127,6 +127,7 @@ Jeder Tool-Call schickt gesamten Kontext erneut + Output-Tokens 5× teurer.  Gel
 
 **Format**: `Category: SubCategory: What was done`
 **Process**: README*.md aktualisieren, falls nötig (s. Dokumentation) → `git add <geänderte Dateien>` + `git commit -m "..."`.  WHY: `git add .` nimmt unbeabsichtigte Dateien mit.
+**Neues Repo**: erster Push immer `main` (GitHub macht den zuerst gepushten Branch zum Standard-Branch).  Vor dem ersten PR prüfen: Standard-Branch = `main`, sonst User melden.
 **PR**: sofort mergen, ohne auf CI/Bau zu warten.  WHY: der Hauptzweig baut nach dem Merge ohnehin; Warten verdoppelt die Bauzeit.  Bau danach rot → sofort beheben (Folge-PR).
 
-**Version**: 4.6 | **Last Amended**: 2026-12-01
+**Version**: 4.7 | **Last Amended**: 2026-12-01
