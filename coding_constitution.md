@@ -28,6 +28,7 @@ Vorrang vor Komfort und Aufwand.  **Jedes Repo so bauen, als wäre es öffentlic
 - Nie ins Repo: Geheimnisse, personenbezogene Daten.
 - Datensparsam: nur, was die Funktion braucht | lokal vor Cloud | minimale Berechtigungen.
 - Geheimnis im Repo gilt als verbrannt: ersetzen, nicht nur löschen.
+- **Security by Design:** Nutzerdaten maximal schützen; mehrere Schutzschichten, wo möglich; sicherheitskritische Module (Eingaben von außen, Auth, Krypto, Dateien, Netzwerk) gezielt gegen automatisierte, auch KI-gestützte Angriffe prüfen.
 
 ---
 
@@ -130,4 +131,4 @@ Jeder Tool-Call schickt gesamten Kontext erneut + Output-Tokens 5× teurer.  Gel
 **Neues Repo**: erster Push immer `main` (GitHub macht den zuerst gepushten Branch zum Standard-Branch).  Vor dem ersten PR prüfen: Standard-Branch = `main`, sonst User melden.
 **PR**: sofort mergen, ohne auf CI/Bau zu warten.  WHY: der Hauptzweig baut nach dem Merge ohnehin; Warten verdoppelt die Bauzeit.  Bau danach rot → sofort beheben (Folge-PR).
 
-**Version**: 4.7 | **Last Amended**: 2026-12-01
+**Version**: 4.8 | **Last Amended**: 2026-12-01
