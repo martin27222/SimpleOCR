@@ -117,7 +117,9 @@ Jeder Tool-Call schickt gesamten Kontext erneut + Output-Tokens 5× teurer.  Gel
 - Optional `## Begriffe` (Begriff: 1 Satz.  _Vermeiden:_ Synonyme) — nur bei großen Projekten, Verwechslungsgefahr oder möglicher Unklarheit.  WHY: gleiche Wörter in Code, Doku und Chat → keine Doppelkonzepte.
 - **Raus:** Was im Code steht (Funktionslisten, Signaturen, Code-Kopien) | Fix-Historie (→ Git).
 - **Entscheidungen** einzeilig direkt an der Regel: `WHY: …` | `Verworfen: X, weil Y`.  Nur wenn eine Begründung mehrere Zeilen braucht (Vergleich mehrerer Alternativen): `changelog_decisions.md`.
-- **Keine Pflicht-Dokumente** für Spec/Plan/Delta/Changelog.  Plan einer laufenden Änderung → PR-Text (Checkliste).  Nach Merge: dauerhafte Erkenntnisse in README übernehmen.  WHY: Delta/Spec duplizieren README + Git, kosten Tokens beim Schreiben, Nutzen endet mit dem Merge.
+- **Keine Pflicht-Dokumente** für Spec/Plan/Delta/Changelog.  Nach Merge: dauerhafte Erkenntnisse in README übernehmen.  WHY: Delta/Spec duplizieren README + Git, kosten Tokens beim Schreiben, Nutzen endet mit dem Merge.
+- **Planungsdatei nur, wenn sie Tokens oder Fehler spart**, z.B. Plan zu groß für eine Session (Erstaufbau in Phasen), Übergabe an andere Session/anderes Modell, Ergebnis einer langen Grill-Session.  Sonst: Plan im PR-Text.
+  Ablage: `plans/<ID>_<kurzname>[_DONE].md` (P = Phase, F = Feature), ein Paket je Datei.  Inhalt: Ziel, zu lesende Dateien, feste Entscheidungen + WHY, Schritte, exakte Schnittstellen, Fertig-Kriterium, nicht Teil.  Jede ergebnisrelevante Entscheidung rein, nichts aus Code/README Ablesbares.  Abschluss im selben PR: `_DONE` anhängen, Dauerhaftes → README.
 - Vorhandene Spec-/SDD-/Plan-Dateien eines Projekts bleiben gültig, solange es sie nutzt.  Umbau/Löschen nur auf ausdrückliches Kommando.
 - MAX Kompression, zero Redundanz, Verweise statt Kopien.  Diese Datei bleibt projektunabhängig (keine projektspezifischen Dateinamen/Pfade).
 - **Zentrale Dateien** (`CLAUDE.md`, `coding_constitution*.md`) nie im Projekt ändern → PR an `martin27222/mzCodingConstitution` (kein Zugriff → s. Fehler-Rückkopplung).  WHY: Der nächste Sync überschreibt lokale Änderungen.
@@ -131,4 +133,4 @@ Jeder Tool-Call schickt gesamten Kontext erneut + Output-Tokens 5× teurer.  Gel
 **Neues Repo**: erster Push immer `main` (GitHub macht den zuerst gepushten Branch zum Standard-Branch).  Vor dem ersten PR prüfen: Standard-Branch = `main`, sonst User melden.
 **PR**: sofort mergen, ohne auf CI/Bau zu warten.  WHY: der Hauptzweig baut nach dem Merge ohnehin; Warten verdoppelt die Bauzeit.  Bau danach rot → sofort beheben (Folge-PR).
 
-**Version**: 4.8 | **Last Amended**: 2026-12-01
+**Version**: 4.9 | **Last Amended**: 2026-12-01
