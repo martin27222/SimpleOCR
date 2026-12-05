@@ -114,6 +114,7 @@ Jeder Tool-Call schickt gesamten Kontext erneut + Output-Tokens 5× teurer.  Gel
 **README = alles, was eine neue Claude-Instanz wissen muss und NICHT aus dem Code ablesen kann.**
 - `README.md`: Pflicht nur `## Befehle` (Bau, Test, Typcheck) und `## Projektregeln`; optional `## Fallen`.  Sonst frei und knapp (Zweck in 1 Satz, Index der `README_<thema>.md`).  Keine leeren Überschriften.  WHY: README wird immer komplett geladen → Struktur nur, damit Befehle/Regeln nie fehlen und neue Infos einen festen Platz haben.  Großes Projekt: zusätzlich `README_<thema>.md` je Subsystem.
 - **Rein:** Zweck, Grobarchitektur, wo was liegt, nicht offensichtliche Regeln und Fallen, Projektregeln (`README.md` § Projektregeln; Thema-spezifisches in `README_<thema>.md`).
+- **Erkenntnisse sofort festhalten:** Ergebnisse aus Experimenten, Messläufen und Diskussionen (was funktioniert, was verworfen + WHY, Messwerte, Kosten) während der Arbeit in `README_<thema>.md` schreiben, nicht erst nach Merge.  WHY: Chat-Verläufe sind für spätere Sessions unsichtbar oder teuer; nur das Repo überlebt.
 - Optional `## Begriffe` (Begriff: 1 Satz.  _Vermeiden:_ Synonyme) — nur bei großen Projekten, Verwechslungsgefahr oder möglicher Unklarheit.  WHY: gleiche Wörter in Code, Doku und Chat → keine Doppelkonzepte.
 - **Raus:** Was im Code steht (Funktionslisten, Signaturen, Code-Kopien) | Fix-Historie (→ Git).
 - **Entscheidungen** einzeilig direkt an der Regel: `WHY: …` | `Verworfen: X, weil Y`.  Nur wenn eine Begründung mehrere Zeilen braucht (Vergleich mehrerer Alternativen): `changelog_decisions.md`.
@@ -131,6 +132,16 @@ Jeder Tool-Call schickt gesamten Kontext erneut + Output-Tokens 5× teurer.  Gel
 **Format**: `Category: SubCategory: What was done`
 **Process**: README*.md aktualisieren, falls nötig (s. Dokumentation) → `git add <geänderte Dateien>` + `git commit -m "..."`.  WHY: `git add .` nimmt unbeabsichtigte Dateien mit.
 **Neues Repo**: erster Push immer `main` (GitHub macht den zuerst gepushten Branch zum Standard-Branch).  Vor dem ersten PR prüfen: Standard-Branch = `main`, sonst User melden.
-**PR**: sofort mergen, ohne auf CI/Bau zu warten.  WHY: der Hauptzweig baut nach dem Merge ohnehin; Warten verdoppelt die Bauzeit.  Bau danach rot → sofort beheben (Folge-PR).
+**Neues Repo, Checkliste** (jedes Repo kann öffentlich werden, s. Privacy):
+- Commit-E-Mail = GitHub-noreply (`<id>+<login>@users.noreply.github.com`), nie privat.  WHY: Autor-Metadaten bleiben in der Historie.
+- Beispieldaten erfunden (`max@example.org`, Fantasienamen); keine echten Namen/Texte in Code, Tests, Doku, Commit-/PR-Texten.
+- Secrets nur als Repo-Secrets; `.gitignore` für Schlüssel/Keystores/`.env`.
+- Ruleset `main` (Active, Default branch): Force-Push + Löschen verbieten; keine Pflicht-Checks (s. PR).
+- Fremddaten/-code: Lizenz prüfen, Quelle nennen (z.B. CC BY).
+- Nutzer-README in `.github/README.md` (GitHub zeigt sie vor `README.md`; diese bleibt Entwickler-Doku).
+- Vor Veröffentlichung: Historie + PR-Texte prüfen.  PR-Verweise (`refs/pull/*`) sind nicht löschbar → bereinigen = Repo löschen und neu anlegen.
+**PR**: sofort mergen, ohne auf CI zu warten.  WHY: Prüf-Workflows laufen nach dem Merge auf dem Hauptzweig ohnehin; Warten verdoppelt die Wartezeit.  Danach rot → sofort beheben (Folge-PR).
+**CI sparsam** (auch öffentlich): Push auf `main` prüft nur (Analyse, Tests), reine Doku gar nicht (`paths-ignore: '**.md'`); neuerer Push bricht älteren Lauf ab (`concurrency: cancel-in-progress`); Branch-Bau nur auf Anfrage; nutzlose Workflows deaktivieren; Pakete nur für arm64 (Android-APK, macOS; weitere Prozessor-Typen nur bei belegtem Bedarf).  WHY: Minuten privater Repos begrenzt (GitHub Free 2000/Monat); saubere Release-Liste.
+**Bau/Release nur auf Zuruf:** Pakete (APK, DMG, …) und Releases entstehen nur, wenn der Nutzer im Chat „bauen" sagt (`workflow_dispatch`); lange/seltene Jobs (Datenbau) ebenso.  WHY: jeder Bau kostet Minuten, Kleinkram braucht kein neues Paket.
 
-**Version**: 4.9 | **Last Amended**: 2026-12-01
+**Version**: 4.14 | **Last Amended**: 2026-12-05
